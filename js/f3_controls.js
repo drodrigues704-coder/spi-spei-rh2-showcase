@@ -64,41 +64,34 @@ const ControlsModule = (() => {
     `;
   }
 
-  // "risco_spi"/"risco_pdsi" — Índice de Risco composto por
-  // índice/escala (§22), adicional ao "risco_mensal" de sempre. Não há
-  // "risco_spei" próprio: seria 100% redundante com "risco_mensal" no
-  // modo Climatológico (a mesma fórmula, o mesmo SPEI) — em vez de 2
-  // entradas a mostrar exatamente o mesmo quando Escala=48, fundidas
-  // numa só (ver getSelectedVariable() e f7_main.js::loadRaster()).
-  // "risco_spi"/"risco_pdsi" só têm climatologia — ver hasMonthlyView().
-  const RISCO_COMPOSTO_INDICES = ["risco_spi", "risco_pdsi"];
+  // Índice de Risco composto por índice/escala (§22). "risco_mensal" é
+  // o "Risco composto — SPEI": o valor da opção ficou com o nome antigo
+  // para não partir URLs partilhados. Os 3 riscos só têm climatologia —
+  // ver hasMonthlyView(). O antigo "Risco do mês" era só (2 − SPEI) / 4,
+  // a mesma informação do SPEI noutra escala, e saiu em dezembro de 2026
+  // (n4 §28).
+  const RISCO_COMPOSTO_INDICES = ["risco_mensal", "risco_spi", "risco_pdsi"];
 
   function getSelectedIndex() {
     return el.index.value; // "spi" | "spei" | "pdsi" | "risco_mensal" | "risco_spi" | "risco_pdsi"
   }
 
-  // O mapa fala de "risco" (a API é /raster/monthly/{risco|spi|spei|pdsi}/{escala}
-  // no modo mensal; no modo climatológico, "risco_mensal" passa antes a
-  // "risco_spei" — ver f7_main.js::loadRaster(), § 22), o gráfico/séries
-  // falam de "risco_mensal" (a mesma chave de data/series/<estação>.json)
-  // — única tradução entre os dois vocabulários. "risco_spi"/
-  // "risco_pdsi" não precisam de tradução — já são a própria chave
-  // usada em catalog.json → raster_static_index.
+  // Na climatologia, "risco_mensal" passa a "risco_spei" (a chave de
+  // catalog.json → raster_static_index, ver f7_main.js::showClimatology).
+  // "risco" é a variável da legenda e do desenho do mapa de risco.
+  // "risco_spi"/"risco_pdsi" já são a própria chave.
   function getSelectedVariable() {
     const index = getSelectedIndex();
     return index === "risco_mensal" ? "risco" : index;
   }
 
-  // O gráfico não tem uma série própria para "risco_spi"/"risco_pdsi"
-  // (são um resumo estático, não uma série mensal) — mostra antes a
-  // série do índice que alimenta o composto (SPI/scPDSI), que já existe
-  // e dá contexto útil sobre o que está a gerar aquele risco.
-  // "risco_mensal" continua a mostrar a sua própria série (SPEI).
+  // O gráfico não tem uma série própria para os riscos (são um resumo
+  // estático, não uma série mensal) — mostra antes a série do índice que
+  // alimenta o composto (SPEI/SPI/scPDSI), que dá contexto útil sobre o
+  // que está a gerar aquele risco.
   function getChartIndex() {
     const index = getSelectedIndex();
-    if (index === "risco_spi") return "spi";
-    if (index === "risco_pdsi") return "pdsi";
-    return index;
+    return APP.RISK_BASE_INDEX[index] || index;
   }
 
   // scPDSI não tem escalas (é inerentemente mensal, sem acumulação —
@@ -118,8 +111,7 @@ const ControlsModule = (() => {
     el.scale.disabled = index === "pdsi" || index === "risco_pdsi";
   }
 
-  // Só "risco_spi"/"risco_pdsi" não têm vista mensal própria: pedir-lhes
-  // metadados mensais daria 404.
+  // Os riscos não têm vista mensal: só os índices mostram meses.
   function hasMonthlyView() {
     return !RISCO_COMPOSTO_INDICES.includes(getSelectedIndex());
   }

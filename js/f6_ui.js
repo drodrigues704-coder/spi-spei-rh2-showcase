@@ -43,21 +43,6 @@ const UIModule = (() => {
   mobileLayout.addEventListener("change", placePanels);
   const btnMenu = document.getElementById("btn-menu");
 
-  // Cor de um valor numa rampa contínua (APP.*_COLOR_STOPS), limitada aos
-  // extremos da rampa. Sem valor, cinzento neutro.
-  function rampColor(stops, value) {
-    if (value == null) return "#9ca3af";
-    const v = Math.max(stops[0].at, Math.min(stops[stops.length - 1].at, value));
-    let i = 0;
-    while (i < stops.length - 2 && v > stops[i + 1].at) i++;
-    const a = stops[i], b = stops[i + 1];
-    const t = (v - a.at) / (b.at - a.at || 1);
-    const r = Math.round(a.color[0] + t * (b.color[0] - a.color[0]));
-    const g = Math.round(a.color[1] + t * (b.color[1] - a.color[1]));
-    const bl = Math.round(a.color[2] + t * (b.color[2] - a.color[2]));
-    return `rgb(${r},${g},${bl})`;
-  }
-
   function showLoading() {
     overlay.hidden = false;
   }
@@ -233,5 +218,5 @@ const UIModule = (() => {
 
   wireSidebarDrawer();
 
-  return { rampColor, showLoading, hideLoading, showError, renderLegend, showInfo, hideInfo };
+  return { showLoading, hideLoading, showError, renderLegend, showInfo, hideInfo };
 })();

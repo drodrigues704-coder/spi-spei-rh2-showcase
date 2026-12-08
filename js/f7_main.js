@@ -243,9 +243,8 @@ data do mapa) — nenhum outro módulo guarda estado partilhado.
     return rh2Series?.month_info?.[key]?.[scale] ?? null;
   }
 
-  // A faixa mostra o índice da seleção; "risco_mensal" mostra o risco do mês
-  // na rampa do mapa, com a confiança do SPEI de que deriva. Os compostos sem
-  // mensal substituem a faixa.
+  // A faixa mostra o índice da seleção. Os riscos, que não têm vista mensal,
+  // substituem a faixa.
   function refreshTimeline() {
     const sel = readSelection();
     ChartsModule.setCursor(view.mode === "month" ? view.date : null);
@@ -263,8 +262,7 @@ data do mapa) — nenhum outro módulo guarda estado partilhado.
       });
       return;
     }
-    const isRisk = sel.index === "risco_mensal";
-    const key = isRisk ? "spei" : sel.index;
+    const key = sel.index;
     const label = TimelineModule.indexLabel(key, sel.scale);
     let warning = "";
     if (viewError) {
@@ -280,16 +278,15 @@ data do mapa) — nenhum outro módulo guarda estado partilhado.
       composite: null,
       key,
       scale: sel.scale,
-      indexLabel: isRisk ? `Risco (${label})` : label,
-      stripLabel: isRisk ? `Risco do mês (${label})` : label,
+      indexLabel: label,
+      stripLabel: label,
       classes: key === "pdsi" ? APP.PDSI_CLASSES : APP.DROUGHT_CLASSES,
-      ramp: isRisk ? APP.RISK_COLOR_STOPS : null,
-      values: seriesMap(isRisk ? "risco_mensal" : key, sel.scale),
+      values: seriesMap(key, sel.scale),
       available: monthly.dates,
       monthsState: monthly.state,
       seriesState: rh2State,
       monthInfo: monthInfoFor(sel.index, sel.scale),
-      episodes: isRisk ? null : rh2Series?.episodes,
+      episodes: rh2Series?.episodes,
       nStations: stationCount,
       warning,
     });
@@ -427,10 +424,7 @@ data do mapa) — nenhum outro módulo guarda estado partilhado.
   }
 
   function announceJump(sel, wanted, resolved) {
-    const label =
-      sel.index === "risco_mensal"
-        ? `O Risco do ${TimelineModule.indexLabel("spei", sel.scale)}`
-        : TimelineModule.indexLabel(sel.index, sel.scale);
+    const label = TimelineModule.indexLabel(sel.index, sel.scale);
     const first = monthly.dates[0];
     const last = monthly.dates[monthly.dates.length - 1];
     const shown = TimelineModule.monthText(resolved);

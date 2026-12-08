@@ -108,20 +108,14 @@ const TimelineModule = (() => {
       return parts.join(" · ");
     }
 
-    const parts = [capitalize(monthText(view.date))];
-    parts.push(
-      base ? `Risco do mês (${indexLabel(base, view.scale)})` : indexLabel(view.index, view.scale)
-    );
+    // Só os índices chegam aqui: os riscos não têm vista mensal.
+    const parts = [capitalize(monthText(view.date)), indexLabel(view.index, view.scale)];
     if (data.value != null) {
       const count = data.info?.n_estacoes ?? data.nStations;
       const stations = count ? `média de ${count} estações` : "média das estações";
-      if (base) {
-        parts.push(`${stations} ${valueText(data.value)}`);
-      } else {
-        const palmer = view.index === "pdsi" ? ", escala de Palmer" : "";
-        const severity = classify(data.value, classesFor(view.index)).level;
-        parts.push(`${stations} ${valueText(data.value)} (nível ${severity}${palmer})`);
-      }
+      const palmer = view.index === "pdsi" ? ", escala de Palmer" : "";
+      const severity = classify(data.value, classesFor(view.index)).level;
+      parts.push(`${stations} ${valueText(data.value)} (nível ${severity}${palmer})`);
     }
     const limit = APP.STATION_DROUGHT_LIMIT[view.index];
     const stationTotal = data.info?.n_estacoes ?? data.nStations;
@@ -222,8 +216,7 @@ const TimelineModule = (() => {
     },
   };
 
-  // Índices: classes discretas. Risco: a rampa contínua do mapa, sem classes.
-  const cellColor = (value) => (props.ramp ? UIModule.rampColor(props.ramp, value) : classify(value, props.classes).color);
+  const cellColor = (value) => classify(value, props.classes).color;
 
   function draw() {
     if (!props || props.composite) return;
@@ -288,12 +281,9 @@ const TimelineModule = (() => {
 
   function renderLegend() {
     const items = [];
-    if (props.ramp) {
-      const gradient = props.ramp.map((s) => `rgb(${s.color.join(",")}) ${s.at * 100}%`).join(", ");
-      items.push([swatch({ width: "96px", background: `linear-gradient(90deg, ${gradient})` }), "Risco do mês, de 0 (baixo) a 1 (alto)"]);
-    } else if (props.seriesState === "ok" && props.values) {
+    if (props.seriesState === "ok" && props.values) {
       props.classes.forEach((c) => items.push([swatch({ backgroundColor: c.color }), c.label]));
-    } else if (monthsKnown() && !props.ramp) {
+    } else if (monthsKnown()) {
       items.push([swatch({ backgroundColor: NEUTRAL_CELL }), "Mês com mapa"]);
     }
     items.push([patternSwatch("gap"), "Sem mapa neste mês"]);
@@ -430,7 +420,7 @@ const TimelineModule = (() => {
     const parts = [`${monthText(date)}, ${props.indexLabel}`];
     if (value != null) {
       parts[0] += ` ${valueText(value)}`;
-      if (!props.ramp) parts.push(`nível ${classify(value, props.classes).level}`);
+      parts.push(`nível ${classify(value, props.classes).level}`);
     }
     const level = confidenceLevel(info);
     if (level) parts.push(confidenceText(level));
@@ -513,7 +503,7 @@ const TimelineModule = (() => {
       parts.push("sem mapa");
     } else {
       if (value != null) parts.push(valueText(value));
-      if (value != null && !props.ramp) parts.push(classify(value, props.classes).label);
+      if (value != null) parts.push(classify(value, props.classes).label);
       const level = confidenceLevel(info);
       if (level) parts.push(confidenceText(level));
     }

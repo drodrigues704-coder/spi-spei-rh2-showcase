@@ -168,6 +168,12 @@
       cobrem <b>1995–2025</b> (31 anos, o mínimo recomendado pela OMM —
       ver abaixo).
     </p>
+    <p id="info-author" class="muted-small">
+      Autor: Daniel Rodrigues, engenheiro do ambiente e geoinformática.
+      Contacto por e-mail, <a href="mailto:drodrigues704@gmail.com">drodrigues704@gmail.com</a>,
+      ou no <a href="https://github.com/drodrigues704-coder/spi-spei-rh2-showcase" target="_blank" rel="noopener">GitHub do projeto</a>.
+      Dados atualizados em novembro de 2026.
+    </p>
 
     <h3>O que é o SPI?</h3>
     <p>
@@ -273,7 +279,7 @@
       de chuva.
     </p>
     <p>
-      Nos índices, a faixa usa as <b>classes discretas</b> das tabelas acima; no Risco, usa a mesma rampa contínua do mapa. O mapa
+      A faixa usa as <b>classes discretas</b> das tabelas acima. O mapa
       mensal usa uma <b>rampa contínua</b> com a mesma família de cores, que
       transita entre limiares, e no scPDSI não tem o tom próprio da classe
       "ligeira": o mesmo valor pode por isso ter um tom diferente na faixa e
@@ -286,13 +292,12 @@
       prazo e pode esconder secas curtas e frequentes numa estação que
       pareça "saudável" a 48 meses — por isso o <b>Risco composto — SPEI</b>
       na climatologia já respeita a Escala escolhida (acima), em vez de
-      ficar preso aos 48 meses. O mesmo item mostra duas grandezas: na
-      climatologia, o composto de 3 componentes; num mês, (2 − SPEI) / 4
-      limitado a 0–1, e a faixa mostra esse valor mês a mês. As opções <b>"Risco composto — SPI/scPDSI"</b> dão a leitura de
-      longo prazo a partir de outro índice. Só têm climatologia (são um
-      resumo, sem evolução mês a mês própria): a faixa dá lugar a um botão
-      para ver o índice de base e o gráfico mostra, em alternativa, a série
-      que alimenta esse risco (SPI ou scPDSI). Os <b>marcadores das
+      ficar preso aos 48 meses. As opções <b>"Risco composto — SPI/scPDSI"</b> dão a leitura de
+      longo prazo a partir de outro índice. Os três riscos só têm
+      climatologia, porque são um resumo de 1995 a 2025 e não têm valor
+      mês a mês. A faixa dá lugar a um botão para ver o índice de base. O
+      gráfico mostra a série que alimenta esse risco (SPEI, SPI ou
+      scPDSI). Os <b>marcadores das
       estações</b> são neutros e só destacam a estação selecionada; o índice
       de risco de referência (SPEI-48) aparece ao abrir cada estação.
     </p>
@@ -307,12 +312,35 @@
       <li>O mapa de risco é uma interpolação estatística (IDW), não uma medição direta entre estações.</li>
     </ul>
 
+    <h3>Validação</h3>
+    <p>
+      Os índices da app foram comparados com produtos de referência
+      independentes, no período comum de 1995 a 2024. Os valores abaixo são a
+      mediana, entre estações, da correlação de Pearson (r). A comparação foi
+      refeita em dezembro de 2026, com os dados atuais.
+    </p>
+    <ul>
+      <li>O método. O código da app, aplicado aos dados do TerraClimate, reproduz o SPEIbase 2.11 com r de 0,92 a 0,96 em todas as escalas.</li>
+      <li>SPEI das estações contra o SPEIbase. O r vai de 0,72 a 0,76 nas escalas de 1 a 12 meses. Desce para 0,67 aos 24 meses e para 0,53 aos 48.</li>
+      <li>SPI das estações contra o SPI calculado com a precipitação do ERA5-Land. O r vai de 0,73 a 0,78 nas escalas de 1 a 12 meses. É 0,73 aos 24 meses e 0,61 aos 48.</li>
+      <li>scPDSI contra o scPDSI do CRU TS 4.10. O r é 0,63, em 29 estações, porque as costeiras não têm célula CRU. O nível médio difere, porque a app calibra o índice em 1995–2025 e o CRU em 1903–2025. As classes de seca dos dois não se comparam diretamente.</li>
+    </ul>
+    <p>
+      O SPEIbase e o CRU são grelhas de 0,5°, cerca de 50 km. Uma estação mede
+      um ponto. No relevo do Gerês e do Barroso a concordância com uma grelha
+      não pode ser perfeita, e a grelha também não é a verdade. A descida aos
+      48 meses é coerente com o ajuste por período descrito nas limitações,
+      que retira parte do sinal de longo prazo. O índice de risco composto não
+      tem validação externa.
+    </p>
+
     <h3>Fontes de dados</h3>
     <ul>
-      <li><b>Precipitação observada:</b> SNIRH, Sistema Nacional de Informação de Recursos Hídricos.</li>
+      <li><b>Precipitação observada:</b> SNIRH, Sistema Nacional de Informação de Recursos Hídricos, da Agência Portuguesa do Ambiente (APA). Precipitação diária das estações, descarregada do portal <a href="https://snirh.apambiente.pt" target="_blank" rel="noopener">snirh.apambiente.pt</a> em 2026.</li>
       <li><b>Precipitação de preenchimento:</b> CERRA-Land (Copernicus Climate Change Service, C3S), licença CC-BY, DOI 10.24381/cds.a7f3cd0b. Valores agregados por mês e corrigidos ao nível local de cada estação. Contém informação modificada do Copernicus Climate Change Service (2026).</li>
-      <li><b>Temperatura e radiação:</b> ERA5-Land (Copernicus Climate Change Service, C3S).</li>
+      <li><b>Temperatura e radiação:</b> ERA5-Land (Copernicus Climate Change Service, C3S), licença CC-BY, extraído com o Google Earth Engine. Muñoz-Sabater, J. et al. (2021), Earth System Science Data, 13, 4349–4383, DOI 10.5194/essd-13-4349-2021.</li>
       <li><b>Normais climatológicas 1991–2020, usadas como controlo:</b> IPMA, Instituto Português do Mar e da Atmosfera.</li>
+      <li><b>Produtos usados só na validação:</b> SPEIbase 2.11 (CSIC), scPDSI do CRU TS 4.10 (Universidade de East Anglia) e TerraClimate (Abatzoglou et al., 2018).</li>
     </ul>
 
     <h3>Bibliografia</h3>
@@ -409,14 +437,14 @@
      isto, uma alteração a estes scripts só aparecia depois de o
      utilizador limpar a cache manualmente. Subir este número sempre
      que qualquer um destes ficheiros for alterado. -->
-<script src="js/f1_config.js?v=31"></script>
-<script src="js/f2_map.js?v=31"></script>
-<script src="js/f3_controls.js?v=31"></script>
-<script src="js/f4_raster.js?v=31"></script>
-<script src="js/f5_charts.js?v=31"></script>
-<script src="js/f6_ui.js?v=31"></script>
-<script src="js/f8_timeline.js?v=31"></script>
-<script src="js/f7_main.js?v=31"></script>
+<script src="js/f1_config.js?v=32"></script>
+<script src="js/f2_map.js?v=32"></script>
+<script src="js/f3_controls.js?v=32"></script>
+<script src="js/f4_raster.js?v=32"></script>
+<script src="js/f5_charts.js?v=32"></script>
+<script src="js/f6_ui.js?v=32"></script>
+<script src="js/f8_timeline.js?v=32"></script>
+<script src="js/f7_main.js?v=32"></script>
 
 </body>
 </html>

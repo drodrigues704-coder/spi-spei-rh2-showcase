@@ -8,13 +8,13 @@ Daniel Rodrigues
 
 Descrição
 ---------
-Gráfico de evolução temporal (Chart.js) de SPI/SPEI/Risco para a
+Gráfico de evolução temporal (Chart.js) de SPI/SPEI/scPDSI para a
 estação/índice/escala selecionados. SPI/SPEI têm faixas horizontais para
 as classes de seca (McKee et al. 1993 / OMM) via
-`chartjs-plugin-annotation` e eixo Y -3..3; "Risco" (RISCO_MENSAL, série
-`risco_mensal` — ver §17) é uma escala diferente (0-1, sem as mesmas
-classes), por isso tem eixo e anotações próprios. Só sabe desenhar — não
-sabe nada sobre a API.
+`chartjs-plugin-annotation` e eixo Y -3..3; o scPDSI usa as classes de
+Palmer. Os riscos não têm série própria: o gráfico mostra o índice de
+base (ver f3_controls.js::getChartIndex). Só sabe desenhar — não sabe
+nada sobre a API.
 ===============================================================================
 */
 
@@ -52,14 +52,10 @@ const ChartsModule = (() => {
     return annotations;
   }
 
-  // Configuração que difere por índice: "Risco" (0-1, sem classes) tem
-  // eixo/anotações próprios; SPI/SPEI usam as classes McKee (-3..3,
-  // ±0.5 nos limiares 1/1.5/2); scPDSI usa as classes de Palmer (-4..4,
-  // inteiros — ver docs/ai-team/n4_PROJECT_REFERENCE.md §21).
+  // Configuração que difere por índice: SPI/SPEI usam as classes McKee
+  // (-3..3, ±0.5 nos limiares 1/1.5/2); scPDSI usa as classes de Palmer
+  // (-4..4, inteiros — ver docs/ai-team/n4_PROJECT_REFERENCE.md §21).
   function axisConfigFor(index) {
-    if (index === "risco_mensal") {
-      return { label: "Risco", suggestedMin: 0, suggestedMax: 1, annotations: {} };
-    }
     if (index === "pdsi") {
       return { label: "scPDSI", suggestedMin: -4, suggestedMax: 4, annotations: buildAnnotations([-3, -2, -1, 1, 2, 3]) };
     }

@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "Se usar estes dados, cite-os assim."
+type: dataset
+title: "Atlas de Seca — Região Hidrográfica 2 (Cávado, Ave e Leça): SPI, SPEI e scPDSI, 1995–2025"
+version: "2026-12"
+authors:
+  - family-names: Rodrigues
+    given-names: Daniel
+    email: drodrigues704@gmail.com
+license: CC-BY-4.0
+url: "https://drodrigues704-coder.github.io/spi-spei-rh2-showcase/"
+repository: "https://github.com/drodrigues704-coder/spi-spei-rh2-showcase"
+abstract: >-
+  Séries mensais de SPI e SPEI (escalas de 1 a 48 meses) e de scPDSI para 37
+  estações da Região Hidrográfica 2 (noroeste de Portugal Continental), de 1995
+  a 2025, com um índice de risco de seca composto e mapas interpolados por IDW.
+  Parte da precipitação observada nas estações do SNIRH; os meses em falta são
+  preenchidos com CERRA-Land e a temperatura vem do ERA5-Land. A licença CC BY
+  4.0 cobre só os dados derivados; o código e a metodologia têm todos os
+  direitos reservados (ver LICENSE.md).
+keywords:
+  - seca
+  - SPI
+  - SPEI
+  - scPDSI
+  - Portugal
+  - Região Hidrográfica 2
