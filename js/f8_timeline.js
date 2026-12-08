@@ -449,7 +449,7 @@ const TimelineModule = (() => {
 
   function step(direction) {
     const list = props.available;
-    if (!list.length) return;
+    if (!list || !list.length) return; // os compostos não têm lista de meses
     let target;
     if (props.mode !== "month" || !props.date) {
       // Da climatologia: "anterior" é o mês mais recente, "seguinte" o primeiro.
@@ -465,7 +465,7 @@ const TimelineModule = (() => {
     // Na climatologia não há mês atual de onde partir: o teclado entra na
     // vista mensal em vez de deslocar uma posição que não está à vista.
     const list = props.available;
-    if (!list.length) return;
+    if (!list || !list.length) return; // os compostos não têm lista de meses
     const keys = {
       ArrowLeft: list[list.length - 1],
       ArrowDown: list[list.length - 1],
@@ -532,7 +532,11 @@ const TimelineModule = (() => {
       el.compositeButton.textContent = `Ver ${indexName(next.composite.target)} mês a mês`;
       el.compositeButton.dataset.target = next.composite.target;
       el.composite.hidden = false;
+      // Escondidos pelo CSS, mas desativados também: um composto não tem meses.
       el.slider.disabled = true;
+      el.play.disabled = true;
+      el.prev.disabled = true;
+      el.next.disabled = true;
       el.hover.hidden = true;
       el.label.textContent = "";
       renderMarks(null);
